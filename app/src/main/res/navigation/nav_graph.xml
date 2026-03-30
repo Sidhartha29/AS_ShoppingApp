@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/FirstFragment">
+
+    <fragment
+        android:id="@+id/FirstFragment"
+        android:name="com.example.shoppingapplication.FirstFragment"
+        android:label="Shopping"
+        tools:layout="@layout/fragment_first">
+        <action
+            android:id="@+id/action_FirstFragment_to_ProductDetailFragment"
+            app:destination="@id/ProductDetailFragment" />
+        <action
+            android:id="@+id/action_FirstFragment_to_SecondFragment"
+            app:destination="@id/SecondFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ProductDetailFragment"
+        android:name="com.example.shoppingapplication.ProductDetailFragment"
+        android:label="Product Details"
+        tools:layout="@layout/fragment_product_detail">
+        <argument
+            android:name="product"
+            app:argType="com.example.shoppingapplication.Product" />
+        <action
+            android:id="@+id/action_ProductDetailFragment_to_PaymentFragment"
+            app:destination="@id/PaymentFragment" />
+        <action
+            android:id="@+id/action_ProductDetailFragment_to_SecondFragment"
+            app:destination="@id/SecondFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/SecondFragment"
+        android:name="com.example.shoppingapplication.SecondFragment"
+        android:label="My Cart"
+        tools:layout="@layout/fragment_second">
+        <action
+            android:id="@+id/action_SecondFragment_to_PaymentFragment"
+            app:destination="@id/PaymentFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/PaymentFragment"
+        android:name="com.example.shoppingapplication.PaymentFragment"
+        android:label="Payment"
+        tools:layout="@layout/fragment_payment" />
+</navigation>
